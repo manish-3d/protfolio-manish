@@ -13,7 +13,7 @@ export interface TimelineCardItem {
   badge: string;
   period: string;
   subtitle: string;
-  theme: "locus" | "meowbot" | "cohortx" | "oss";
+  theme: "locus" | "meowbot" | "cohortx" | "oss" | "systems" | "dsa";
   stackChips: string[];
   points: string[];
   liveUrl?: string;

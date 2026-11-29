@@ -13,7 +13,7 @@ export default function ExperiencePage() {
     <>
       <div className="prose">
         <p>
-          Full-stack builds, AI systems, and engineering fundamentals.
+          Independent systems engineering, problem solving, and CS foundations.
         </p>
       </div>
 

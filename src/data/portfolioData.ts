@@ -42,7 +42,7 @@ export interface ExperienceItem {
   launchVideoDuration?: string;
   period: string;
   role: string;
-  theme: "locus" | "meowbot" | "cohortx" | "oss";
+  theme: "locus" | "meowbot" | "cohortx" | "oss" | "systems" | "dsa";
   stackChips: string[];
   points: string[];
   doc?: {
@@ -284,39 +284,81 @@ const properties = await prisma.property.findMany({
   },
 ];
 
-export const EXPERIENCE_SPOTLIGHT = PROJECTS.map((p) => ({
-  company: p.name,
-  when: p.period,
-  role: p.badge,
-}));
+export const EXPERIENCE_SPOTLIGHT = [
+  {
+    company: "Independent Builder",
+    when: "2024 – Now",
+    role: "Full-Stack & AI Systems",
+  },
+  {
+    company: "DSA & Open Source",
+    when: "2023 – Now",
+    role: "LeetCode · GitHub",
+  },
+  {
+    company: "B.Tech CSE @ NIET",
+    when: "2022 – 2026",
+    role: "Greater Noida",
+  },
+];
 
 export const EXPERIENCES: ExperienceItem[] = [
-  ...PROJECTS.map((p) => ({
-    id: p.slug,
-    company: p.name,
-    badge: p.badge,
-    href: p.href,
-    launchVideoUrl: p.launchVideoUrl,
-    launchVideoDuration: p.launchVideoDuration,
-    period: p.period,
-    role: p.role,
-    theme: p.theme,
-    stackChips: p.stackChips,
-    points: p.points,
-    doc: p.doc,
-  })),
   {
-    id: "oss",
-    company: "NIET & Open Source",
-    badge: "B.Tech CSE",
+    id: "independent-builder",
+    company: "Independent Full-Stack Builder",
+    badge: "Systems & AI",
     href: "https://github.com/manish-3d",
-    period: "2022 – 2026",
-    role: "B.Tech CSE Student | Builder",
-    theme: "oss",
-    stackChips: ["DSA & Systems", "DBMS & OS", "TypeScript"],
+    period: "2024 – Present",
+    role: "Product & Systems Engineering",
+    theme: "systems",
+    stackChips: ["Next.js & React", "PostgreSQL & Prisma", "Multi-LLM"],
     points: [
-      "Coursework across Data Structures & Algorithms, DBMS, Operating Systems, and Computer Networks while shipping full-stack products in public.",
-      "Solved algorithmic problems consistently on LeetCode and built reusable Next.js, TypeScript, and PostgreSQL architectures.",
+      "Architected and shipped three live production platforms (Locus, Meow Bot, CohortX) end to end from database schema to deployed UI.",
+      "Optimized relational PostgreSQL schemas with composite indexing, Neon PgBouncer pooling, stateless JWT guards, and structured AI tool outputs.",
+    ],
+    doc: {
+      subtitle: "Engineering Practices & Systems Focus",
+      overview:
+        "Across my independent product builds, I focus on owning the entire vertical slice: normalized PostgreSQL data modeling, type-safe API layers, authentication & ownership enforcement, AI orchestration, and fast server-rendered React interfaces.",
+      sections: [
+        {
+          title: "01 · Core Engineering Focus Areas",
+          badge: "Systems",
+          content: [
+            "Relational Data Modeling: Designing normalized schemas with Prisma and PostgreSQL, composite indexes for <40ms queries, and connection pooling.",
+            "Authentication & Access Control: Stateless JWT verification, bcrypt hashing, and strict route-level ownership checks.",
+            "AI Orchestration: Grounding LLM outputs in strict JSON schemas and database rows to eliminate hallucinations.",
+            "Production Delivery: Shipping clean Next.js App Router applications with zero-config Vercel deployments.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "dsa-oss",
+    company: "Problem Solving & Open Source",
+    badge: "DSA · GitHub",
+    href: "https://leetcode.com/u/manixshsg/",
+    period: "2023 – Present",
+    role: "Algorithms, Git Workflows & Building in Public",
+    theme: "dsa",
+    stackChips: ["DSA & Algorithms", "TypeScript", "Git & Linux"],
+    points: [
+      "Consistent algorithmic problem solving on LeetCode across trees, graphs, dynamic programming, binary search, and sliding window patterns.",
+      "Building and documenting full-stack architectures in public on GitHub with modular TypeScript and reproducible setups.",
+    ],
+  },
+  {
+    id: "niet-cse",
+    company: "B.Tech CSE — NIET",
+    badge: "Education",
+    period: "2022 – 2026",
+    role: "Computer Science & Engineering | Greater Noida",
+    theme: "oss",
+    stackChips: ["DBMS & OS", "Networks", "Core CS"],
+    points: [
+      "Core Computer Science curriculum across Data Structures & Algorithms, Database Management Systems (DBMS), Operating Systems, and Computer Networks.",
+      "Applying systems theory directly to full-stack web engineering, API design, and query optimization.",
     ],
   },
 ];
