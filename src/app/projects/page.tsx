@@ -1,11 +1,11 @@
 import React from "react";
 import { PROFILE, PROJECTS } from "@/data/portfolioData";
-import ProjectTimelineCard from "@/components/projects/ProjectTimelineCard";
+import ProjectPathRow from "@/components/projects/ProjectPathRow";
 
 export const metadata = {
   title: "Projects — Manish",
   description:
-    "Full-stack builds: Locus, Meow Bot, and CohortX with architecture docs and launch videos.",
+    "Full-stack builds: Locus, Meow Bot, and CohortX with launch videos and architecture docs.",
 };
 
 export default function ProjectsPage() {
@@ -24,23 +24,10 @@ export default function ProjectsPage() {
 
       <section className="page-wide">
         {PROJECTS.map((project, idx) => (
-          <ProjectTimelineCard
+          <ProjectPathRow
             key={project.slug}
+            project={project}
             isLast={idx === PROJECTS.length - 1}
-            item={{
-              id: project.slug,
-              title: project.name,
-              badge: project.badge,
-              period: project.period,
-              subtitle: project.role,
-              theme: project.theme,
-              stackChips: project.stackChips,
-              points: project.points,
-              liveUrl: project.href,
-              launchVideoUrl: project.launchVideoUrl,
-              launchVideoDuration: project.launchVideoDuration,
-              doc: project.doc,
-            }}
           />
         ))}
       </section>

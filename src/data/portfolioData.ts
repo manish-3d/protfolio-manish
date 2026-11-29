@@ -1,3 +1,5 @@
+import type { TechLogoId } from "@/components/ui/RealTechLogos";
+
 export interface ProjectDocSection {
   title: string;
   badge: string;
@@ -25,6 +27,7 @@ export interface ProjectItem {
   launchVideoDuration: string;
   theme: "locus" | "meowbot" | "cohortx";
   stackChips: string[];
+  techLogoIds: TechLogoId[];
   points: string[];
   doc: {
     subtitle: string;
@@ -82,6 +85,7 @@ export const PROJECTS: ProjectItem[] = [
     launchVideoDuration: "0:40",
     theme: "locus",
     stackChips: ["Next.js App Router", "Prisma ORM", "Neon PostgreSQL"],
+    techLogoIds: ["nextjs", "prisma", "postgresql", "typescript", "tailwindcss", "openai"],
     points: [
       "Full-stack real estate platform built end to end with Next.js App Router, Prisma ORM, and serverless Neon PostgreSQL.",
       "Multi-attribute catalog search with URL-synced filters, composite database indexes keeping queries under 40ms, and selective field projections.",
@@ -154,6 +158,7 @@ const properties = await prisma.property.findMany({
     launchVideoDuration: "1:46",
     theme: "meowbot",
     stackChips: ["Next.js", "Three.js Voxel", "Multi-LLM"],
+    techLogoIds: ["nextjs", "react", "typescript", "tailwindcss", "threejs", "openai"],
     points: [
       "Autonomous AI agent cloud platform where specialist bots (Coding, Research, Notes, Social) run with their own browser, memory, and tools.",
       "Interactive live 3D voxel simulation workspace and unified Agent Workspace for custom agent creation and scheduled routines.",
@@ -223,6 +228,7 @@ const properties = await prisma.property.findMany({
     launchVideoDuration: "0:16",
     theme: "cohortx",
     stackChips: ["React", "Node.js & Express", "PostgreSQL"],
+    techLogoIds: ["react", "nodejs", "express", "postgresql", "tailwindcss", "jwt"],
     points: [
       "Developer proof-of-work hub where builders post project milestones, pair across frontend and backend roles, and exchange peer reviews.",
       "Express REST API with stateless JWT authentication, route-level ownership checks, and normalized PostgreSQL tables with foreign key cascades.",
