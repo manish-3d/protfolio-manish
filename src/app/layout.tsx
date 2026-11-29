@@ -1,37 +1,41 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { Pixelify_Sans, Inter, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, Fragment_Mono, Pixelify_Sans } from "next/font/google";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
-import { LightingProvider } from "@/context/LightingContext";
 import "./globals.css";
 
-const pixelify = Pixelify_Sans({
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const fragmentMono = Fragment_Mono({
+  variable: "--font-fragment",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+});
+
+const pixelifySans = Pixelify_Sans({
   variable: "--font-pixel",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Manish Kumar | The Builder's World (Minecraft Developer Portfolio)",
-  description: "B.Tech CSE student at NIET. Full-stack web developer building real projects with Next.js, Node.js, and PostgreSQL.",
+  title: "Manish — Builder's World",
+  description:
+    "Manish Kumar builds full-stack web systems: clean interfaces, relational schemas, APIs, and production deployments.",
   icons: {
     icon: "/favicon.ico",
   },
 };
+
+const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -39,17 +43,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${pixelify.variable} ${inter.variable} ${geistMono.variable} dark`}>
-      <body className="min-h-screen text-[#f4f0e8] flex flex-col antialiased selection:bg-[#36c653] selection:text-[#141312]">
-        <LightingProvider>
-          <Suspense fallback={<div className="h-16 w-full" />}>
-            <Navbar />
-          </Suspense>
-          <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4">
-            {children}
-          </main>
-          <Footer />
-        </LightingProvider>
+    <html
+      lang="en"
+      className={`${instrumentSans.variable} ${fragmentMono.variable} ${pixelifySans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
+      <body>
+        <Navbar />
+        <main className="page">{children}</main>
+        <Footer />
       </body>
     </html>
   );
