@@ -22,7 +22,12 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <section className="page-wide">
+      <section
+        style={{
+          width: "min(72rem, calc(100vw - 2 * var(--gutter)))",
+          marginInline: "calc((100% - min(72rem, calc(100vw - 2 * var(--gutter)))) / 2)",
+        }}
+      >
         {PROJECTS.map((project, idx) => (
           <ProjectPathRow
             key={project.slug}

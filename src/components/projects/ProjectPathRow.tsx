@@ -21,69 +21,67 @@ export default function ProjectPathRow({
 
   return (
     <>
-      <div className="group relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-0 pb-10">
-        {/* LEFT SIDE OF PATH: Real Tech Stack Logos ONLY (appear on project hover) */}
-        <div className="order-2 md:order-1 flex md:justify-end md:pr-6">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_24rem_1fr] items-center gap-4 md:gap-0 pb-8">
+        {/* LEFTMOST OF CENTER SECTION: Hover Tech Logos + Pixel Tree Spine */}
+        <div className="order-2 md:order-1 flex items-center justify-center md:justify-end self-stretch">
+          {/* Real Tech Stack Logos ONLY (appear on project hover) */}
           <div
-            className={`flex flex-wrap items-center justify-center md:justify-end gap-4 transition-all duration-200 ${
+            className={`flex flex-wrap items-center justify-center md:justify-end gap-3 md:pr-4 transition-all duration-200 ${
               hovered
                 ? "opacity-100 translate-x-0"
                 : "opacity-85 md:opacity-0 md:translate-x-4 md:pointer-events-none"
             }`}
           >
             {project.techLogoIds.map((logoId) => (
-              <div
-                key={logoId}
-                className="transition-transform hover:scale-110"
-              >
-                <RealTechLogo id={logoId} size={28} />
+              <div key={logoId} className="transition-transform hover:scale-110">
+                <RealTechLogo id={logoId} size={26} />
               </div>
             ))}
           </div>
-        </div>
 
-        {/* CENTER PATH SPINE WITH PIXEL TREE NODE */}
-        <div className="hidden md:flex flex-col items-center self-stretch justify-center relative px-1">
-          <div
-            className="w-px flex-1 border-l border-dashed"
-            style={{ borderColor: "var(--link-line)" }}
-          />
-          <div className="flex items-center">
+          {/* Pixel Tree Path Spine (directly left of center project card) */}
+          <div className="hidden md:flex flex-col items-center self-stretch justify-center shrink-0">
             <div
-              className={`w-5 border-t border-dashed transition-opacity duration-200 ${
-                hovered ? "opacity-100" : "opacity-0"
-              }`}
-              style={{ borderColor: "var(--accent)" }}
+              className="w-px flex-1 border-l border-dashed"
+              style={{ borderColor: "var(--link-line)" }}
             />
-            <div
-              className="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 transition-colors"
-              style={{
-                background: "var(--card)",
-                borderColor: hovered ? "var(--accent)" : "var(--rule)",
-              }}
-              aria-hidden="true"
-            >
-              <svg width="22" height="22" viewBox="0 0 16 16" className="pixel-crisp">
-                <rect x="6" y="2" width="4" height="2" fill="#4ade80" />
-                <rect x="4" y="4" width="8" height="3" fill="#22c55e" />
-                <rect x="3" y="7" width="10" height="3" fill="#16a34a" />
-                <rect x="7" y="10" width="2" height="4" fill="#78350f" />
-              </svg>
+            <div className="flex items-center">
+              <div
+                className={`w-4 border-t border-dashed transition-opacity duration-200 ${
+                  hovered ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ borderColor: "var(--accent)" }}
+              />
+              <div
+                className="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 transition-colors"
+                style={{
+                  background: "var(--card)",
+                  borderColor: hovered ? "var(--accent)" : "var(--rule)",
+                }}
+                aria-hidden="true"
+              >
+                <svg width="22" height="22" viewBox="0 0 16 16" className="pixel-crisp">
+                  <rect x="6" y="2" width="4" height="2" fill="#4ade80" />
+                  <rect x="4" y="4" width="8" height="3" fill="#22c55e" />
+                  <rect x="3" y="7" width="10" height="3" fill="#16a34a" />
+                  <rect x="7" y="10" width="2" height="4" fill="#78350f" />
+                </svg>
+              </div>
+              <div
+                className="w-5 border-t border-dashed"
+                style={{ borderColor: hovered ? "var(--accent)" : "var(--link-line)" }}
+              />
             </div>
             <div
-              className="w-5 border-t border-dashed"
-              style={{ borderColor: hovered ? "var(--accent)" : "var(--link-line)" }}
+              className={`w-px flex-1 ${isLast ? "" : "border-l border-dashed"}`}
+              style={{ borderColor: "var(--link-line)" }}
             />
           </div>
-          <div
-            className={`w-px flex-1 ${isLast ? "" : "border-l border-dashed"}`}
-            style={{ borderColor: "var(--link-line)" }}
-          />
         </div>
 
-        {/* RIGHT SIDE OF PATH: Short Thumbnail + Centered YouTube-Style Play Button + Project Name */}
+        {/* CENTER SECTION: Project Card (aligned directly under Nav & Prose) */}
         <div
-          className="order-1 md:order-3 md:pl-2"
+          className="order-1 md:order-2"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           onFocus={() => setHovered(true)}
@@ -100,7 +98,7 @@ export default function ProjectPathRow({
               borderColor: hovered ? "var(--accent)" : "var(--rule)",
             }}
           >
-            {/* Short Thumbnail with Centered Play Button */}
+            {/* Short Thumbnail with Centered YouTube-Style Play Button */}
             <button
               type="button"
               onClick={() => setVideoOpen(true)}
@@ -178,6 +176,9 @@ export default function ProjectPathRow({
             </div>
           </article>
         </div>
+
+        {/* RIGHT BALANCING SPACER (keeps project cards centered under Nav & Prose) */}
+        <div className="hidden md:block md:order-3" aria-hidden="true" />
       </div>
 
       <ProjectDocModal
