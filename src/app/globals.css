@@ -1,307 +1,759 @@
 @import "tailwindcss";
 
 :root {
-  /* Environmental Backgrounds — Warm Minecraft Night */
-  --color-sky-deep: #0e0d08;
-  --color-sky-horizon: #1a1610;
-  --color-forest-dark: #1b3824;
-  --color-forest-accent: #254b32;
-  --color-ground-dark: #1a140e;
-  --color-ground-accent: #2a1e14;
+  --bg: #fafaf7;
+  --ink: #141413;
+  --text: #5c5b55;
+  --mute: #7c7a72;
+  --rule: #e3e1d8;
+  --card: #f2f1eb;
+  --line: #5c5b55;
+  --link-line: #ccc9be;
+  --accent: #22a547;
+  --accent-soft: #dcfce7;
+  --btn-disabled: #c5c3ba;
+  --sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: var(--font-fragment), ui-monospace, "SF Mono", Menlo, monospace;
+  --pixel: var(--font-pixel), var(--font-fragment), monospace;
+  --body: 15px;
+  --small: 13px;
+  --col: 24rem;
+  --wide: 34rem;
+  --gutter: 1rem;
+  --edge: max(var(--gutter), (100vw - var(--col)) / 2);
+  color-scheme: light;
+}
 
-  /* UI Frame & Wooden Surfaces */
-  --color-wood-border-dark: #30251d;
-  --color-wood-frame: #493421;
-  --color-wood-highlight: #6b4d32;
-  --color-wood-shadow: #221811;
+html.dark {
+  --bg: #000000;
+  --ink: #f5f5f2;
+  --text: #a1a1aa;
+  --mute: #71717a;
+  --rule: #18181b;
+  --card: #09090b;
+  --line: #a1a1aa;
+  --link-line: #27272a;
+  --accent: #4ade80;
+  --accent-soft: #07190d;
+  --btn-disabled: #3f3f46;
+  color-scheme: dark;
+}
 
-  /* Inset Content Surfaces */
-  --color-panel-bg: #1c1b19;
-  --color-card-bg: #252320;
-  --color-card-border: #38342e;
-  --color-slot-bg: #141312;
-
-  /* Interactive Accents */
-  --color-emerald-primary: #36c653;
-  --color-emerald-hover: #42df64;
-  --color-emerald-shadow: #1e7a33;
-  --color-emerald-soft: #8de6a0;
-  --color-lantern-gold: #f5c66b;
-  --color-stone-border: #77736d;
-
-  /* High-Contrast Typography */
-  --color-text-title: #f4f0e8;
-  --color-text-body: #d2cbbf;
-  --color-text-muted: #8e8a82;
-  --color-text-inverse: #141312;
-
-  --background: #0e0d08;
-  --foreground: #f4f0e8;
+html {
+  background: var(--bg);
+  scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 
 body {
-  background: linear-gradient(180deg,
-      #0e0d08 0%,
-      #151108 8%,
-      #1a1610 18%,
-      #1e1a10 30%,
-      #1f1d12 42%,
-      #1b1a0f 55%,
-      #18150d 68%,
-      #15110a 80%,
-      #120e08 90%,
-      #0e0b06 100%);
-  background-attachment: fixed;
-  color: var(--color-text-body);
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  font-weight: 460;
+  line-height: 1.55;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 26%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ink {
+  color: var(--ink);
+  font-weight: inherit;
+}
+
+.pixel-label {
+  font-family: var(--pixel);
+  letter-spacing: 0.01em;
+}
+
+.pixel-crisp {
+  shape-rendering: crispEdges;
+}
+
+.prose a.ink {
+  color: var(--ink);
+  text-decoration-color: var(--link-line);
+}
+
+.prose a.ink:hover {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline 1.5px var(--link-line);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+.page {
+  width: min(var(--col), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose p+p {
+  margin-top: 16px;
+}
+
+.page>*+* {
+  margin-top: 64px;
+}
+
+.page>.hero-hole+* {
+  margin-top: 36px;
+}
+
+.label {
+  color: var(--mute);
+  font-family: var(--pixel);
+  font-size: 14px;
+  margin: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Top Minimal Navigation with Pixel Stepped Underline */
+.site-nav {
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 56px;
+  padding-top: 36px;
+  display: flex;
+}
+
+.site-nav a {
+  color: var(--mute);
+  font-family: var(--pixel);
+  font-size: 16px;
+  padding-block: 4px 10px;
+  line-height: 1.4;
+  text-decoration: none;
+  display: inline-block;
   position: relative;
 }
 
-/* Ambient lantern glow pools scattered across the page */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.site-nav em {
+  font-style: italic;
+}
+
+.squiggle {
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 700px 500px at 10% 15%, rgba(245, 198, 107, 0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 600px 400px at 90% 25%, rgba(220, 160, 60, 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 500px 400px at 50% 50%, rgba(245, 198, 107, 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 650px 400px at 15% 75%, rgba(200, 140, 60, 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 550px 350px at 80% 80%, rgba(245, 180, 80, 0.05) 0%, transparent 70%);
-  animation: mc-ambient-flicker 8s ease-in-out infinite alternate;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  overflow: visible;
 }
 
-/* Torch flicker animation for ambient light */
-@keyframes mc-ambient-flicker {
-  0% {
-    opacity: 0.7;
-  }
-
-  25% {
-    opacity: 0.85;
-  }
-
-  50% {
-    opacity: 0.75;
-  }
-
-  75% {
-    opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0.8;
-  }
+.squiggle path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linecap: square;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1px;
+  stroke-opacity: 0;
+  transition: stroke-dashoffset 0.18s steps(6), stroke-opacity 0.18s linear;
 }
 
-/* Authentic Minecraft Wooden Panel — with warm lantern glow */
-.mc-panel-wood {
-  background-color: var(--color-panel-bg);
-  border: 4px solid var(--color-wood-frame);
-  box-shadow:
-    inset 2px 2px 0px 0px var(--color-wood-highlight),
-    inset -2px -2px 0px 0px var(--color-wood-shadow),
-    0px 6px 18px rgba(0, 0, 0, 0.7),
-    0px 0px 40px -10px rgba(245, 198, 107, 0.08);
-  border-radius: 4px;
+.site-nav a[aria-current="page"] .squiggle path {
+  stroke-dashoffset: 0;
+  stroke-opacity: 1;
+  transition: stroke-dashoffset 0.36s steps(10) 0.1s, stroke-opacity 0.12s linear;
+}
+
+.site-nav:not(.is-ready) .squiggle path {
+  transition: none;
+}
+
+.site-nav .theme-btn {
+  box-sizing: border-box;
+  color: var(--mute);
+  font: inherit;
+  cursor: pointer;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav .theme-btn-face {
+  place-items: center;
+  line-height: 0;
+  display: grid;
+}
+
+.site-nav .theme-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+html.dark .theme-icon-moon {
+  display: none;
+}
+
+html.dark .theme-icon-sun {
+  display: block;
+}
+
+/* Footer */
+.site-foot {
+  width: min(var(--col), calc(100% - 2 * var(--gutter)));
+  color: var(--mute);
+  font-size: var(--small);
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 120px auto 0;
+  padding-bottom: 48px;
+  display: flex;
+}
+
+.site-foot .ticker {
+  font-family: var(--pixel);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hero Interactive Pixel Water Stage */
+.hero-hole {
+  margin-top: -28px;
+}
+
+.chrome-stage {
+  border-radius: 14px;
+  height: 17.5rem;
+  overflow: hidden;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
   position: relative;
-  z-index: 1;
 }
 
-/* Authentic Minecraft Inset Card */
-.mc-card-inset {
-  background-color: var(--color-card-bg);
-  border: 2px solid var(--color-card-border);
-  box-shadow:
-    inset 2px 2px 0px 0px rgba(0, 0, 0, 0.6),
-    inset -1px -1px 0px 0px rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
+/* Experience List */
+.experience>*+* {
+  margin-top: 28px;
 }
 
-/* Inventory Slot (Item grid in Tech Stack) */
-.mc-inventory-slot {
-  background-color: var(--color-slot-bg);
-  border: 2px solid #302c28;
-  box-shadow:
-    inset 2px 2px 0px 0px #0b0a09,
-    inset -1px -1px 0px 0px #4d463f;
+.job {
+  grid-template-columns: 38px minmax(0, 1fr);
+  column-gap: 14px;
+  display: grid;
+}
+
+.job p {
+  margin: 0;
+}
+
+.job p+p {
+  margin-top: 4px;
+}
+
+.job-head {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  display: flex;
+}
+
+.job-head .ink,
+.job-head a {
+  font-family: var(--pixel);
+  font-size: 16px;
+}
+
+.job-when {
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.job-meta {
+  color: var(--mute);
+  font-size: var(--small);
+  font-weight: 400;
+}
+
+.job .job-meta+p,
+.job .job-meta+.points {
+  margin-top: 10px;
+}
+
+.job a {
+  color: var(--ink);
+}
+
+.mark {
+  border: 1.5px solid var(--rule);
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 8px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  overflow: hidden;
+}
+
+.points {
+  margin: 14px 2px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  color: var(--text);
+  font-size: var(--body);
+  padding-left: 16px;
+  line-height: 1.48;
+  position: relative;
+}
+
+.points li+li {
+  margin-top: 8px;
+}
+
+.points li::before {
+  content: "";
+  background: var(--accent);
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  top: 0.56em;
+  left: 0;
+}
+
+.more {
+  margin: 14px 0 0;
+}
+
+/* Horizontal Shelf & Spotlight Cards */
+.shelf {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.shelf-track {
+  padding-inline: var(--edge) var(--gutter);
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  gap: 16px;
+  padding-bottom: 4px;
+  display: flex;
+  overflow-x: auto;
+}
+
+.shelf-track::-webkit-scrollbar {
+  display: none;
+}
+
+.shelf-nav {
+  padding-inline: var(--edge);
+  gap: 8px;
+  margin-top: 20px;
+  display: flex;
+}
+
+.shelf[data-fits] .shelf-nav {
+  display: none;
+}
+
+.shelf-btn {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  width: 34px;
+  height: 34px;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 8px;
+  place-items: center;
+  display: grid;
+  transition: border-color 0.15s ease, transform 0.08s ease;
+}
+
+.shelf-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.shelf-btn:disabled {
+  color: var(--btn-disabled);
+  cursor: default;
+}
+
+.shelf-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.home-shelf .shelf-track {
+  align-items: stretch;
+}
+
+.spot {
+  scroll-snap-align: start;
+  flex: none;
+  display: flex;
+}
+
+.spot-face {
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  flex-direction: column;
+  width: 100%;
+  height: 15.25rem;
+  padding: 18px 20px 16px;
+  display: flex;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.spot-face:hover {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--rule));
+}
+
+.spot-experience {
+  width: 22rem;
+}
+
+.spot-github {
+  width: min(39rem, 100vw - 3rem);
+}
+
+.spot-tools {
+  width: 22rem;
+}
+
+.spot-projects {
+  width: 20.5rem;
+}
+
+.spot-school {
+  width: 14.5rem;
+}
+
+.spot-title {
+  color: var(--ink);
+  font-family: var(--pixel);
+  font-size: 16px;
+  margin: 0 0 12px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+}
+
+.spot-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spot-lines li {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.spot-lines li+li {
+  margin-top: 8px;
+}
+
+.spot-experience .spot-lines li {
+  padding-left: 1.1em;
   position: relative;
-  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
-.mc-inventory-slot:hover {
-  border-color: var(--color-emerald-soft);
-  box-shadow:
-    inset 2px 2px 0px 0px #0b0a09,
-    inset -1px -1px 0px 0px #4d463f,
-    0 0 10px rgba(54, 198, 83, 0.4);
-  transform: scale(1.08);
-  z-index: 20;
+.spot-experience .spot-lines li::before {
+  content: "";
+  box-sizing: border-box;
+  background: var(--accent);
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  top: 0.48em;
+  left: 0;
 }
 
-/* Primary Button: Creeper Green */
-.mc-btn-primary {
-  background-color: var(--color-emerald-primary);
-  color: var(--color-text-inverse);
-  font-family: var(--font-pixel), monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 8px 16px;
-  display: inline-flex;
+.spot-experience .spot-job-head {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  display: flex;
+}
+
+.spot-experience .spot-job-when {
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.spot-experience .spot-job-role {
+  color: var(--mute);
+  font-size: var(--small);
+  margin-top: 2px;
+  font-weight: 400;
+  line-height: 1.35;
+  display: block;
+}
+
+.spot-face .more {
+  margin: 12px 0 0;
+}
+
+.spot-github .spot-face {
+  justify-content: space-between;
+}
+
+.spot-github .spot-title {
+  margin-bottom: 0;
+}
+
+.spot-github .more {
+  margin-top: 0;
+}
+
+.spot-tools .tools {
+  place-content: flex-start;
+  gap: 18px 0;
+}
+
+.spot-tools .tools li {
+  width: 25%;
+}
+
+.spot-graph {
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.spot-graph::-webkit-scrollbar {
+  display: none;
+}
+
+.spot-lines,
+.spot-title,
+.spot-face .more {
+  text-align: left;
+}
+
+.tools {
+  flex-wrap: wrap;
+  gap: 18px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.tools li {
+  width: 5.4rem;
+  color: var(--mute);
+  text-align: center;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  display: flex;
+}
+
+.tools svg {
+  width: 24px;
+  height: 24px;
+  color: var(--ink);
+}
+
+/* Projects Cards */
+.card {
+  scroll-snap-align: start;
+  width: min(26rem, 100vw - 3rem);
+  color: inherit;
+  flex: none;
+  margin: 0;
+}
+
+a.card-hit {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.card-face {
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  background: #141916;
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+a.card-hit:hover .card-face {
+  border-color: var(--accent);
+}
+
+.card-face::after {
+  content: "";
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.58));
+  height: 36%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.card-note {
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  margin: 0;
+  line-height: 1.45;
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  overflow: hidden;
+}
+
+.card-cap {
+  align-items: baseline;
   gap: 8px;
-  border: 2px solid #144f22;
-  box-shadow:
-    inset 2px 2px 0px #5ef07b,
-    inset -2px -2px 0px #1e7a33,
-    0px 3px 0px #0e3517;
-  cursor: pointer;
-  transition: filter 0.12s ease, transform 0.08s ease;
-  user-select: none;
+  margin-top: 12px;
+  padding-left: 2px;
+  display: flex;
 }
 
-.mc-btn-primary:hover {
-  filter: brightness(1.08);
-  background-color: var(--color-emerald-hover);
+.card-name {
+  color: var(--ink);
+  font-family: var(--pixel);
+  font-size: 17px;
 }
 
-.mc-btn-primary:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 2px 2px 0px #1e7a33,
-    inset -2px -2px 0px #5ef07b,
-    0px 1px 0px #0e3517;
+a.card-hit:hover .card-name {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
 
-/* Secondary Button: Dark Spruce Wood */
-.mc-btn-secondary {
-  background-color: var(--color-wood-frame);
-  color: var(--color-text-title);
-  font-family: var(--font-pixel), monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 8px 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 2px solid var(--color-wood-border-dark);
-  box-shadow:
-    inset 2px 2px 0px var(--color-wood-highlight),
-    inset -2px -2px 0px var(--color-wood-shadow),
-    0px 3px 0px #1a120c;
-  cursor: pointer;
-  transition: filter 0.12s ease, transform 0.08s ease, border-color 0.12s ease;
-  user-select: none;
+.card-desc {
+  color: var(--mute);
+  font-size: var(--small);
 }
 
-.mc-btn-secondary:hover {
-  filter: brightness(1.15);
-  border-color: var(--color-lantern-gold);
+/* Quick links on Lately */
+.quick-links {
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 22px 0 0;
+  display: flex;
 }
 
-.mc-btn-secondary:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 2px 2px 0px var(--color-wood-shadow),
-    inset -2px -2px 0px var(--color-wood-highlight),
-    0px 1px 0px #1a120c;
-}
-
-/* Inventory Tag / Pill Badge */
-.mc-tag {
-  background-color: var(--color-slot-bg);
-  border: 1px solid var(--color-card-border);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 2px;
-  box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.5);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* Minecraft Inventory Tooltip */
-.mc-tooltip {
-  background-color: #100010;
-  border: 2px solid #28004b;
-  box-shadow:
-    inset 1px 1px 0px #4d0080,
-    0px 4px 14px rgba(0, 0, 0, 0.85);
-  padding: 8px 12px;
-  border-radius: 2px;
-  z-index: 100;
-}
-
-/* Pixel Art Rendering */
-.pixelated {
-  image-rendering: -moz-crisp-edges;
-  image-rendering: -webkit-crisp-edges;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-/* Hanging Signs Sway Physics */
-.mc-sway-container {
-  transform-origin: top center;
-  animation: mc-sway 6s ease-in-out infinite;
-}
-
-@keyframes mc-sway {
-
-  0%,
-  100% {
-    transform: rotate(0deg);
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1.75rem;
   }
 
-  30% {
-    transform: rotate(0.4deg);
+  .site-nav {
+    gap: 14px;
+    margin-bottom: 40px;
+    padding-top: 28px;
   }
 
-  70% {
-    transform: rotate(-0.35deg);
+  .page>*+* {
+    margin-top: 48px;
+  }
+
+  .site-foot {
+    margin-top: 80px;
+  }
+
+  .hero-hole {
+    margin-top: -8px;
+  }
+
+  .spot-experience,
+  .spot-tools {
+    width: min(22rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .spot-github {
+    width: min(39rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .spot-projects {
+    width: min(20.5rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .spot-school {
+    width: min(14.5rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .card {
+    width: min(26rem, calc(100vw - 2 * var(--gutter)));
   }
 }
 
-/* Custom Minecraft Dark Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+@media (prefers-reduced-motion: reduce) {
 
-::-webkit-scrollbar-track {
-  background: #141312;
-  border: 1px solid #30251d;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #493421;
-  border: 2px solid #6b4d32;
-  border-radius: 2px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6b4d32;
-}
-
-/* Focus Visible Minecraft Gold Outline */
-*:focus-visible {
-  outline: 2px solid var(--color-lantern-gold) !important;
-  outline-offset: 2px;
-}
-
-/* Pixel Heading Utilities */
-.font-pixel {
-  font-family: var(--font-pixel), monospace;
+  .squiggle path,
+  .site-nav a[aria-current="page"] .squiggle path,
+  .shelf-btn:active:not(:disabled) {
+    transition: none;
+  }
 }
