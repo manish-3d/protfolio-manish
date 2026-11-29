@@ -108,6 +108,12 @@ a:hover {
   margin-inline: auto;
 }
 
+.page-wide {
+  --w: min(50rem, calc(100vw - 2 * var(--gutter)));
+  width: var(--w);
+  margin-inline: calc((100% - var(--w)) / 2);
+}
+
 .prose p {
   margin: 0;
 }

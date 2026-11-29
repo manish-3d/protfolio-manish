@@ -1,11 +1,11 @@
 import React from "react";
-import HorizontalShelf from "@/components/shelf/HorizontalShelf";
-import ProjectPreviewGraphic from "@/components/projects/ProjectPreviewGraphic";
 import { PROFILE, PROJECTS } from "@/data/portfolioData";
+import ProjectTimelineCard from "@/components/projects/ProjectTimelineCard";
 
 export const metadata = {
   title: "Projects — Manish",
-  description: "Full-stack builds around Next.js, Node.js, Prisma, and PostgreSQL.",
+  description:
+    "Full-stack builds: Locus, Meow Bot, and CohortX with architecture docs and launch videos.",
 };
 
 export default function ProjectsPage() {
@@ -13,8 +13,8 @@ export default function ProjectsPage() {
     <>
       <div className="prose">
         <p>
-          Recent builds around full-stack web apps, relational databases, and
-          developer collaboration. More on{" "}
+          Full-stack builds across AI agents, real estate search, and developer
+          collaboration. More on{" "}
           <a href={PROFILE.socials.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
@@ -22,33 +22,28 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <HorizontalShelf>
-        {PROJECTS.map((project) => (
-          <article key={project.slug} className="card">
-            <a
-              className="card-hit"
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="card-face">
-                <ProjectPreviewGraphic theme={project.theme} />
-                <p className="card-note">{project.note}</p>
-              </div>
-              <p className="card-cap">
-                <span className="card-name">{project.name}</span>
-                <span className="card-desc">{project.desc}</span>
-              </p>
-            </a>
-
-            <ul className="points">
-              {project.points.map((point, idx) => (
-                <li key={idx}>{point}</li>
-              ))}
-            </ul>
-          </article>
+      <section className="page-wide">
+        {PROJECTS.map((project, idx) => (
+          <ProjectTimelineCard
+            key={project.slug}
+            isLast={idx === PROJECTS.length - 1}
+            item={{
+              id: project.slug,
+              title: project.name,
+              badge: project.badge,
+              period: project.period,
+              subtitle: project.role,
+              theme: project.theme,
+              stackChips: project.stackChips,
+              points: project.points,
+              liveUrl: project.href,
+              launchVideoUrl: project.launchVideoUrl,
+              launchVideoDuration: project.launchVideoDuration,
+              doc: project.doc,
+            }}
+          />
         ))}
-      </HorizontalShelf>
+      </section>
     </>
   );
 }

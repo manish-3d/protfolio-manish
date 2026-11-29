@@ -198,8 +198,7 @@ export default function HomePage() {
             <ul className="spot-lines">
               {PROJECTS.map((project) => (
                 <li key={project.slug}>
-                  <span className="ink">{project.name}.</span> {project.desc}.{" "}
-                  {project.note}.
+                  <span className="ink">{project.name}.</span> {project.desc}.
                 </li>
               ))}
             </ul>
