@@ -151,7 +151,7 @@ const properties = await prisma.property.findMany({
     note: "specialist bots, memory, and live 3D workspace",
     href: "https://meow-five-theta.vercel.app/",
     launchVideoUrl: "/films/meowbot-launch.html",
-    launchVideoDuration: "0:16",
+    launchVideoDuration: "1:46",
     theme: "meowbot",
     stackChips: ["Next.js", "Three.js Voxel", "Multi-LLM"],
     points: [
