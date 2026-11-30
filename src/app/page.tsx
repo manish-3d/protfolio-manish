@@ -158,8 +158,8 @@ export default function HomePage() {
               <span className="ink">{PROFILE.college}</span>,{" "}
               {PROFILE.location}.
             </li>
-            <li>B.Tech in computer science, 2022–26.</li>
-            <li>Class of 2026.</li>
+            <li>B.Tech in computer science, 2024–28.</li>
+            <li>Class of 2028.</li>
           </ul>
         </div>
       </article>

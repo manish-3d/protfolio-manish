@@ -14,7 +14,7 @@ export default function ExperiencePage() {
       <div className="prose mb-8 text-left">
         <p className="label">Experience</p>
         <p>
-          Independent systems engineering, problem solving, and CS foundations.
+          Building and shipping SaaS products end to end, working on Meow Bot, and B.Tech CSE (&apos;24–&apos;28).
         </p>
       </div>
 
