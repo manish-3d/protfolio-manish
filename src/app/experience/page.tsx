@@ -22,7 +22,6 @@ export default function ExperiencePage() {
         {EXPERIENCES.map((item, idx) => (
           <ProjectTimelineCard
             key={item.id}
-            compactLayout
             isLast={idx === EXPERIENCES.length - 1}
             item={{
               id: item.id,

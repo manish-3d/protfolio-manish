@@ -44,37 +44,12 @@ function PixelTreeBadge() {
   );
 }
 
-function MiniVoxelStack() {
-  return (
-    <div className="flex items-center justify-center gap-2 mb-1.5" aria-hidden="true">
-      {/* Monochrome Voxel Block 1 */}
-      <svg width="24" height="24" viewBox="0 0 24 24" className="pixel-crisp">
-        <polygon points="12,3 21,8 12,13 3,8" fill="#52525b" />
-        <polygon points="3,8 12,13 12,21 3,16" fill="#27272a" />
-        <polygon points="21,8 12,13 12,21 21,16" fill="#18181b" />
-      </svg>
-      <span className="text-[10px] font-mono" style={{ color: "var(--mute)" }}>
-        +
-      </span>
-      {/* Monochrome Voxel Block 2 */}
-      <svg width="22" height="22" viewBox="0 0 24 24" className="pixel-crisp">
-        <polygon points="12,4 20,8 12,12 4,8" fill="#71717a" />
-        <polygon points="4,8 12,12 12,20 4,16" fill="#27272a" />
-        <polygon points="20,8 12,12 12,20 20,16" fill="#09090b" />
-        <rect x="7" y="12" width="3" height="2" fill="#e4e4e7" />
-      </svg>
-    </div>
-  );
-}
-
 export default function ProjectTimelineCard({
   item,
   isLast,
-  compactLayout = false,
 }: {
   item: TimelineCardItem;
   isLast: boolean;
-  compactLayout?: boolean;
 }) {
   const [docOpen, setDocOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
@@ -82,29 +57,8 @@ export default function ProjectTimelineCard({
   return (
     <>
       <div className="flex items-stretch gap-3">
-        {/* Left Stack Chips + Monochrome Black Tree Spine */}
-        <div className={`${compactLayout ? "hidden xl:flex" : "hidden md:flex"} items-center shrink-0`}>
-          {/* Floating Voxel Stack + Tech Chips */}
-          <div className="w-32 flex flex-col items-center text-center pr-2">
-            <MiniVoxelStack />
-            <div className="flex flex-wrap justify-center gap-1">
-              {item.stackChips.map((chip) => (
-                <span
-                  key={chip}
-                  className="glass-card px-2 py-0.5 rounded-md text-[10px] font-mono leading-tight"
-                  style={{ color: "var(--text)" }}
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className="w-3 border-t border-dashed"
-            style={{ borderColor: "var(--link-line)" }}
-          />
-
+        {/* Monochrome Black Pixel Tree Timeline Spine */}
+        <div className="hidden md:flex items-center shrink-0">
           {/* Vertical Timeline Spine + Black Pixel Tree */}
           <div className="flex flex-col items-center self-stretch">
             <div
