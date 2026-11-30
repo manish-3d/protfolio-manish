@@ -38,10 +38,8 @@ export default function LaunchVideoModal({
       aria-label={`${title} launch video`}
     >
       <div
-        className="w-full max-w-4xl rounded-2xl border p-4 sm:p-5 shadow-2xl"
+        className="glass-card w-full max-w-4xl rounded-2xl p-4 sm:p-5 shadow-2xl"
         style={{
-          background: "var(--bg)",
-          borderColor: "var(--rule)",
           color: "var(--ink)",
         }}
         onClick={(e) => e.stopPropagation()}

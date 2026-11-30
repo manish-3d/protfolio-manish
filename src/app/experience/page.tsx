@@ -5,22 +5,24 @@ import ProjectTimelineCard from "@/components/projects/ProjectTimelineCard";
 export const metadata = {
   title: "Experience — Manish",
   description:
-    "Full-stack builds, AI agent platforms, and computer science fundamentals.",
+    "Full-stack systems engineering, problem solving, and CS foundations.",
 };
 
 export default function ExperiencePage() {
   return (
-    <>
-      <div className="prose">
+    <div className="w-full max-w-[44rem] mx-auto">
+      <div className="prose mb-8 text-left">
+        <p className="label">Experience</p>
         <p>
           Independent systems engineering, problem solving, and CS foundations.
         </p>
       </div>
 
-      <section className="page-wide">
+      <div>
         {EXPERIENCES.map((item, idx) => (
           <ProjectTimelineCard
             key={item.id}
+            compactLayout
             isLast={idx === EXPERIENCES.length - 1}
             item={{
               id: item.id,
@@ -38,7 +40,7 @@ export default function ExperiencePage() {
             }}
           />
         ))}
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

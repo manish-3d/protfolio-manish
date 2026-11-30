@@ -22,7 +22,7 @@ export default function ProjectPathRow({
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-[1fr_24rem_1fr] items-center gap-4 md:gap-0 pb-8">
-        {/* LEFTMOST OF CENTER SECTION: Hover Tech Logos + Pixel Tree Spine */}
+        {/* LEFTMOST OF CENTER SECTION: Hover Tech Logos + Monochrome Pixel Tree Spine */}
         <div className="order-2 md:order-1 flex items-center justify-center md:justify-end self-stretch">
           {/* Real Tech Stack Logos ONLY (appear on project hover) */}
           <div
@@ -39,7 +39,7 @@ export default function ProjectPathRow({
             ))}
           </div>
 
-          {/* Pixel Tree Path Spine (directly left of center project card) */}
+          {/* Black/Monochrome Pixel Tree Path Spine */}
           <div className="hidden md:flex flex-col items-center self-stretch justify-center shrink-0">
             <div
               className="w-px flex-1 border-l border-dashed"
@@ -50,26 +50,26 @@ export default function ProjectPathRow({
                 className={`w-4 border-t border-dashed transition-opacity duration-200 ${
                   hovered ? "opacity-100" : "opacity-0"
                 }`}
-                style={{ borderColor: "var(--accent)" }}
+                style={{ borderColor: "var(--ink)" }}
               />
               <div
-                className="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 transition-colors"
+                className="glass-card w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors"
                 style={{
-                  background: "var(--card)",
-                  borderColor: hovered ? "var(--accent)" : "var(--rule)",
+                  borderColor: hovered ? "var(--ink)" : "var(--rule)",
+                  color: "var(--ink)",
                 }}
                 aria-hidden="true"
               >
-                <svg width="22" height="22" viewBox="0 0 16 16" className="pixel-crisp">
-                  <rect x="6" y="2" width="4" height="2" fill="#4ade80" />
-                  <rect x="4" y="4" width="8" height="3" fill="#22c55e" />
-                  <rect x="3" y="7" width="10" height="3" fill="#16a34a" />
-                  <rect x="7" y="10" width="2" height="4" fill="#78350f" />
+                <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp">
+                  <rect x="6" y="2" width="4" height="2" opacity="0.7" />
+                  <rect x="4" y="4" width="8" height="3" opacity="0.88" />
+                  <rect x="3" y="7" width="10" height="3" />
+                  <rect x="7" y="10" width="2" height="4" opacity="0.75" />
                 </svg>
               </div>
               <div
                 className="w-5 border-t border-dashed"
-                style={{ borderColor: hovered ? "var(--accent)" : "var(--link-line)" }}
+                style={{ borderColor: hovered ? "var(--ink)" : "var(--link-line)" }}
               />
             </div>
             <div
@@ -79,7 +79,7 @@ export default function ProjectPathRow({
           </div>
         </div>
 
-        {/* CENTER SECTION: Project Card (aligned directly under Nav & Prose) */}
+        {/* CENTER SECTION: Gray Glassmorphism Project Card */}
         <div
           className="order-1 md:order-2"
           onMouseEnter={() => setHovered(true)}
@@ -92,10 +92,9 @@ export default function ProjectPathRow({
           }}
         >
           <article
-            className="relative rounded-2xl border p-3.5 transition-colors"
+            className="glass-card relative rounded-2xl p-3.5 transition-colors"
             style={{
-              background: "var(--card)",
-              borderColor: hovered ? "var(--accent)" : "var(--rule)",
+              borderColor: hovered ? "var(--ink)" : "var(--rule)",
             }}
           >
             {/* Short Thumbnail with Centered YouTube-Style Play Button */}
@@ -106,7 +105,7 @@ export default function ProjectPathRow({
               className="group/thumb relative w-full h-36 rounded-xl border overflow-hidden flex items-center justify-center cursor-pointer"
               style={{
                 borderColor: "var(--rule)",
-                backgroundColor: "var(--bg)",
+                backgroundColor: "var(--card-solid)",
                 backgroundImage:
                   "radial-gradient(var(--link-line) 1px, transparent 1px)",
                 backgroundSize: "12px 12px",
@@ -116,9 +115,9 @@ export default function ProjectPathRow({
                 <ProjectPreviewGraphic theme={project.theme} />
               </div>
 
-              {/* Centered YouTube-style Play Button */}
+              {/* Centered Monochrome Play Button */}
               <span className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover/thumb:bg-black/25 transition-colors">
-                <span className="w-12 h-9 rounded-xl bg-black/80 group-hover/thumb:bg-[#22a547] text-white flex items-center justify-center shadow-lg transition-all group-hover/thumb:scale-110">
+                <span className="w-12 h-9 rounded-xl bg-black/80 group-hover/thumb:bg-black text-white flex items-center justify-center shadow-lg transition-all group-hover/thumb:scale-110">
                   <Play className="w-5 h-5 fill-current ml-0.5" />
                 </span>
               </span>
@@ -147,14 +146,10 @@ export default function ProjectPathRow({
                 <button
                   type="button"
                   onClick={() => setDocOpen(true)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors"
-                  style={{
-                    background: "var(--bg)",
-                    borderColor: "var(--rule)",
-                    color: "var(--ink)",
-                  }}
+                  className="glass-card inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors"
+                  style={{ color: "var(--ink)" }}
                 >
-                  <FileText className="w-3.5 h-3.5" style={{ color: "var(--accent)" }} />
+                  <FileText className="w-3.5 h-3.5" />
                   <span>More Info</span>
                 </button>
                 <a
@@ -162,10 +157,8 @@ export default function ProjectPathRow({
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Open ${project.name} live site`}
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg border no-underline transition-colors"
+                  className="glass-card inline-flex items-center justify-center w-8 h-8 rounded-lg no-underline transition-colors"
                   style={{
-                    background: "var(--bg)",
-                    borderColor: "var(--rule)",
                     color: "var(--ink)",
                     textDecoration: "none",
                   }}
@@ -177,7 +170,7 @@ export default function ProjectPathRow({
           </article>
         </div>
 
-        {/* RIGHT BALANCING SPACER (keeps project cards centered under Nav & Prose) */}
+        {/* RIGHT BALANCING SPACER */}
         <div className="hidden md:block md:order-3" aria-hidden="true" />
       </div>
 

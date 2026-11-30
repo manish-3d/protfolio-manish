@@ -45,10 +45,8 @@ export default function ProjectDocModal({
       aria-label={`${title} documentation`}
     >
       <div
-        className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border p-6 shadow-2xl"
+        className="glass-card w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl p-6 shadow-2xl"
         style={{
-          background: "var(--bg)",
-          borderColor: "var(--rule)",
           color: "var(--text)",
         }}
         onClick={(e) => e.stopPropagation()}

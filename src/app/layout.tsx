@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Fragment_Mono, Pixelify_Sans } from "next/font/google";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
+import PortfolioShell from "@/components/layout/PortfolioShell";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -53,7 +54,7 @@ export default function RootLayout({
       </head>
       <body>
         <Navbar />
-        <main className="page">{children}</main>
+        <PortfolioShell>{children}</PortfolioShell>
         <Footer />
       </body>
     </html>
