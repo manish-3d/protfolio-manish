@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Play, FileText, ExternalLink } from "lucide-react";
 import { ProjectItem } from "@/data/portfolioData";
 import ProjectPreviewGraphic from "@/components/projects/ProjectPreviewGraphic";
@@ -95,26 +96,33 @@ export default function ProjectPathRow({
               borderColor: hovered ? "var(--ink)" : "var(--rule)",
             }}
           >
-            {/* Short Thumbnail with Centered YouTube-Style Play Button */}
+            {/* Short Hero Landing Page Thumbnail with Centered Play Button */}
             <button
               type="button"
               onClick={() => setVideoOpen(true)}
               aria-label={`Play ${project.name} launch video`}
-              className="group/thumb relative w-full h-36 rounded-xl border overflow-hidden flex items-center justify-center cursor-pointer"
+              className="group/thumb relative w-full h-40 sm:h-44 rounded-xl border overflow-hidden flex items-center justify-center cursor-pointer"
               style={{
                 borderColor: "var(--rule)",
                 backgroundColor: "var(--card-solid)",
-                backgroundImage:
-                  "radial-gradient(var(--link-line) 1px, transparent 1px)",
-                backgroundSize: "12px 12px",
               }}
             >
-              <div className="w-44 h-32 transition-transform duration-200 group-hover/thumb:scale-105">
-                <ProjectPreviewGraphic theme={project.theme} />
-              </div>
+              {project.thumbnail ? (
+                <Image
+                  src={project.thumbnail}
+                  alt={`${project.name} landing page`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 384px"
+                  className="object-cover object-top transition-transform duration-300 group-hover/thumb:scale-[1.03]"
+                />
+              ) : (
+                <div className="w-44 h-32 transition-transform duration-200 group-hover/thumb:scale-105">
+                  <ProjectPreviewGraphic theme={project.theme} />
+                </div>
+              )}
 
               {/* Centered Monochrome Play Button */}
-              <span className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover/thumb:bg-black/25 transition-colors">
+              <span className="absolute inset-0 flex items-center justify-center bg-black/5 group-hover/thumb:bg-black/20 transition-colors">
                 <span className="w-12 h-9 rounded-xl bg-black/80 group-hover/thumb:bg-black text-white flex items-center justify-center shadow-lg transition-all group-hover/thumb:scale-110">
                   <Play className="w-5 h-5 fill-current ml-0.5" />
                 </span>

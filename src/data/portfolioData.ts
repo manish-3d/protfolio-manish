@@ -25,6 +25,7 @@ export interface ProjectItem {
   href: string;
   launchVideoUrl: string;
   launchVideoDuration: string;
+  thumbnail?: string;
   theme: "locus" | "meowbot" | "cohortx";
   stackChips: string[];
   techLogoIds: TechLogoId[];
@@ -43,6 +44,7 @@ export interface ExperienceItem {
   href?: string;
   launchVideoUrl?: string;
   launchVideoDuration?: string;
+  thumbnail?: string;
   period: string;
   role: string;
   theme: "locus" | "meowbot" | "cohortx" | "oss" | "systems" | "dsa";
@@ -83,6 +85,7 @@ export const PROJECTS: ProjectItem[] = [
     href: "https://locuss.vercel.app/",
     launchVideoUrl: "/films/locus-launch.html",
     launchVideoDuration: "0:40",
+    thumbnail: "/images/projects/locus-hero.png",
     theme: "locus",
     stackChips: ["Next.js App Router", "Prisma ORM", "Neon PostgreSQL"],
     techLogoIds: ["nextjs", "prisma", "postgresql", "typescript", "tailwindcss", "openai"],
@@ -156,6 +159,7 @@ const properties = await prisma.property.findMany({
     href: "https://meow-five-theta.vercel.app/",
     launchVideoUrl: "/films/meowbot-launch.html",
     launchVideoDuration: "1:46",
+    thumbnail: "/images/projects/meowbot-hero.jpg",
     theme: "meowbot",
     stackChips: ["Next.js", "Three.js Voxel", "Multi-LLM"],
     techLogoIds: ["nextjs", "react", "typescript", "tailwindcss", "threejs", "openai"],
@@ -226,6 +230,7 @@ const properties = await prisma.property.findMany({
     href: "https://cohort-x-five.vercel.app/login",
     launchVideoUrl: "/films/cohortx-launch.html",
     launchVideoDuration: "0:16",
+    thumbnail: "/images/projects/cohortx-hero.jpg",
     theme: "cohortx",
     stackChips: ["React", "Node.js & Express", "PostgreSQL"],
     techLogoIds: ["react", "nodejs", "express", "postgresql", "tailwindcss", "jwt"],

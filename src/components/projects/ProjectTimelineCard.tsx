@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Play, FileText, ExternalLink } from "lucide-react";
 import { ProjectDocSection } from "@/data/portfolioData";
 import ProjectPreviewGraphic from "@/components/projects/ProjectPreviewGraphic";
@@ -19,6 +20,7 @@ export interface TimelineCardItem {
   liveUrl?: string;
   launchVideoUrl?: string;
   launchVideoDuration?: string;
+  thumbnail?: string;
   doc?: {
     subtitle: string;
     overview: string;
@@ -242,7 +244,17 @@ export default function ProjectTimelineCard({
                     : item.title
                 }
               >
-                <ProjectPreviewGraphic theme={item.theme} />
+                {item.thumbnail ? (
+                  <Image
+                    src={item.thumbnail}
+                    alt={`${item.title} preview`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 112px"
+                    className="object-cover object-top"
+                  />
+                ) : (
+                  <ProjectPreviewGraphic theme={item.theme} />
+                )}
                 {item.launchVideoUrl && (
                   <span className="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity">
                     <Play className="w-3 h-3 fill-current ml-0.5" />

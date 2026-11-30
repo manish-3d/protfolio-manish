@@ -35,6 +35,7 @@ export default function ExperiencePage() {
               liveUrl: item.href,
               launchVideoUrl: item.launchVideoUrl,
               launchVideoDuration: item.launchVideoDuration,
+              thumbnail: item.thumbnail,
               doc: item.doc,
             }}
           />
