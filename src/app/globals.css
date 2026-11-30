@@ -10,8 +10,8 @@
   --card-solid: #e9eaee;
   --line: #52525b;
   --link-line: rgba(17, 17, 19, 0.24);
-  --accent: #22a547;
-  --accent-soft: #dcfce7;
+  --accent: #111113;
+  --accent-soft: rgba(17, 17, 19, 0.08);
   --btn-disabled: #c5c5cb;
   --glass-highlight: rgba(255, 255, 255, 0.72);
   --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
@@ -37,8 +37,8 @@ html.dark {
   --card-solid: #16171a;
   --line: #a1a1aa;
   --link-line: rgba(255, 255, 255, 0.22);
-  --accent: #4ade80;
-  --accent-soft: #07190d;
+  --accent: #f4f4f5;
+  --accent-soft: rgba(255, 255, 255, 0.1);
   --btn-disabled: #3f3f46;
   --glass-highlight: rgba(255, 255, 255, 0.07);
   --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
