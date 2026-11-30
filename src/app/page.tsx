@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import HorizontalShelf from "@/components/shelf/HorizontalShelf";
 import GitHubContribGraph from "@/components/github/GitHubContribGraph";
-import { ToolIcon } from "@/components/ui/ToolIcon";
+import { RealTechLogo, type TechLogoId } from "@/components/ui/RealTechLogos";
 import {
   EXPERIENCE_SPOTLIGHT,
   PROFILE,
@@ -18,48 +18,48 @@ function PixelSpotBadge({
   switch (kind) {
     case "pickaxe":
       return (
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp" aria-hidden="true">
-          <rect x="4" y="2" width="8" height="2" />
-          <rect x="2" y="4" width="2" height="2" />
-          <rect x="12" y="4" width="2" height="2" />
-          <rect x="7" y="4" width="2" height="10" opacity="0.65" />
+        <svg width="14" height="14" viewBox="0 0 16 16" className="pixel-crisp" aria-hidden="true">
+          <rect x="4" y="2" width="8" height="2" fill="#38bdf8" />
+          <rect x="2" y="4" width="2" height="2" fill="#0ea5e9" />
+          <rect x="12" y="4" width="2" height="2" fill="#0ea5e9" />
+          <rect x="7" y="4" width="2" height="10" fill="#92400e" />
         </svg>
       );
     case "craft":
       return (
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp" aria-hidden="true">
-          <rect x="2" y="2" width="12" height="12" opacity="0.2" />
-          <rect x="4" y="4" width="3" height="3" />
-          <rect x="9" y="4" width="3" height="3" />
-          <rect x="4" y="9" width="3" height="3" opacity="0.7" />
-          <rect x="9" y="9" width="3" height="3" opacity="0.7" />
+        <svg width="14" height="14" viewBox="0 0 16 16" className="pixel-crisp" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#92400e" />
+          <rect x="4" y="4" width="3" height="3" fill="#fde047" />
+          <rect x="9" y="4" width="3" height="3" fill="#fde047" />
+          <rect x="4" y="9" width="3" height="3" fill="#b45309" />
+          <rect x="9" y="9" width="3" height="3" fill="#b45309" />
         </svg>
       );
     case "octo":
       return (
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp" aria-hidden="true">
-          <rect x="2" y="2" width="12" height="12" opacity="0.18" />
-          <rect x="4" y="5" width="3" height="3" />
-          <rect x="9" y="5" width="3" height="3" />
-          <rect x="6" y="8" width="4" height="2" />
-          <rect x="5" y="10" width="2" height="2" />
-          <rect x="9" y="10" width="2" height="2" />
+        <svg width="14" height="14" viewBox="0 0 16 16" className="pixel-crisp" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#22c55e" />
+          <rect x="4" y="5" width="3" height="3" fill="#141413" />
+          <rect x="9" y="5" width="3" height="3" fill="#141413" />
+          <rect x="6" y="8" width="4" height="2" fill="#141413" />
+          <rect x="5" y="10" width="2" height="2" fill="#141413" />
+          <rect x="9" y="10" width="2" height="2" fill="#141413" />
         </svg>
       );
     case "chest":
       return (
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp" aria-hidden="true">
-          <rect x="2" y="3" width="12" height="10" opacity="0.25" />
-          <rect x="2" y="7" width="12" height="2" opacity="0.65" />
-          <rect x="7" y="6" width="2" height="4" />
+        <svg width="14" height="14" viewBox="0 0 16 16" className="pixel-crisp" aria-hidden="true">
+          <rect x="2" y="3" width="12" height="10" fill="#b45309" />
+          <rect x="2" y="7" width="12" height="2" fill="#78350f" />
+          <rect x="7" y="6" width="2" height="4" fill="#fde047" />
         </svg>
       );
     case "book":
       return (
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp" aria-hidden="true">
-          <rect x="3" y="2" width="10" height="12" opacity="0.25" />
-          <rect x="3" y="2" width="2" height="12" opacity="0.75" />
-          <rect x="6" y="5" width="5" height="2" />
+        <svg width="14" height="14" viewBox="0 0 16 16" className="pixel-crisp" aria-hidden="true">
+          <rect x="3" y="2" width="10" height="12" fill="#7e22ce" />
+          <rect x="3" y="2" width="2" height="12" fill="#581c87" />
+          <rect x="6" y="5" width="5" height="2" fill="#fde047" />
         </svg>
       );
   }
@@ -102,7 +102,7 @@ export default function HomePage() {
           <ul className="tools">
             {TOOLS_LIST.map((tool) => (
               <li key={tool.id}>
-                <ToolIcon id={tool.id} />
+                <RealTechLogo id={tool.id as TechLogoId} size={22} />
                 <span>{tool.label}</span>
               </li>
             ))}

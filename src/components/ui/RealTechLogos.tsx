@@ -11,7 +11,9 @@ export type TechLogoId =
   | "express"
   | "threejs"
   | "openai"
-  | "jwt";
+  | "jwt"
+  | "docker"
+  | "git";
 
 const LABELS: Record<TechLogoId, string> = {
   nextjs: "Next.js",
@@ -25,6 +27,8 @@ const LABELS: Record<TechLogoId, string> = {
   threejs: "Three.js",
   openai: "OpenAI",
   jwt: "JWT",
+  docker: "Docker",
+  git: "Git",
 };
 
 export function RealTechLogo({
@@ -199,6 +203,30 @@ export function RealTechLogo({
             <circle cx="12" cy="12" r="10" fill="#111827" />
             <path d="M12 4v6m0 4v6M4 12h6m4 0h6" stroke="#FB015B" strokeWidth="2" strokeLinecap="round" />
             <path d="M6.3 6.3l4.2 4.2m3 3l4.2 4.2M17.7 6.3l-4.2 4.2m-3 3l-4.2 4.2" stroke="#00F2E6" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </span>
+      );
+
+    case "docker":
+      return (
+        <span title={label} className="inline-flex items-center justify-center">
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-label={label}>
+            <path
+              d="M13.98 10.05h1.96V8.1h-1.96v1.95zm-2.4 0h1.96V8.1h-1.96v1.95zm-2.4 0h1.96V8.1H9.18v1.95zm-2.4 0h1.96V8.1H6.78v1.95zm7.2-2.38h1.96V5.72h-1.96v1.95zm-2.4 0h1.96V5.72h-1.96v1.95zm-2.4 0h1.96V5.72H9.18v1.95zm7.2 4.76h1.96V10.48h-1.96v1.95zm-2.4 0h1.96V10.48h-1.96v1.95zm-2.4 0h1.96V10.48H9.18v1.95zm-2.4 0h1.96V10.48H6.78v1.95zm-2.4 0h1.96V10.48H4.38v1.95zm18.3 1.52c-.37-.27-1.22-.4-2.1-.22-.16-.92-.68-1.74-1.46-2.26l-.54-.37-.36.54c-.38.58-.58 1.25-.58 1.94 0 .16.01.32.03.48-.38.19-.88.35-1.47.45H1.6c-.32 1.3-.06 2.65.65 3.82 1.25 2.05 3.52 3.32 6.02 3.38 5.75.14 10.87-3.4 12.35-7.76h2.15l.38-.38c.44-.45.72-1.03.78-1.65.04-.4-.14-.76-.43-.97z"
+              fill="#2496ED"
+            />
+          </svg>
+        </span>
+      );
+
+    case "git":
+      return (
+        <span title={label} className="inline-flex items-center justify-center">
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-label={label}>
+            <path
+              d="M21.62 10.88L13.12 2.38a1.5 1.5 0 0 0-2.12 0l-1.5 1.5 2.68 2.68a1.78 1.78 0 0 1 1.7 1.7l2.6 2.6a1.77 1.77 0 1 1-1.06 1.06l-2.45-2.45v5.33a1.78 1.78 0 1 1-1.5 0V8.88a1.78 1.78 0 0 1-.95-.95L8 10.42a1.78 1.78 0 1 1-1.06-1.06l2.5-2.5-1.5-1.5-5.56 5.56a1.5 1.5 0 0 0 0 2.12l8.5 8.5a1.5 1.5 0 0 0 2.12 0l9.62-9.62a1.5 1.5 0 0 0 0-2.12z"
+              fill="#F05032"
+            />
           </svg>
         </span>
       );

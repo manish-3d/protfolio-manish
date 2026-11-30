@@ -30,15 +30,14 @@ function PixelTreeBadge() {
   return (
     <div
       className="glass-card w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-      style={{ color: "var(--ink)" }}
       aria-hidden="true"
     >
-      {/* Monochrome Black Pixel Tree */}
-      <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp">
-        <rect x="6" y="2" width="4" height="2" opacity="0.7" />
-        <rect x="4" y="4" width="8" height="3" opacity="0.88" />
-        <rect x="3" y="7" width="10" height="3" />
-        <rect x="7" y="10" width="2" height="4" opacity="0.75" />
+      {/* Original Colorful Pixel Tree */}
+      <svg width="22" height="22" viewBox="0 0 16 16" className="pixel-crisp">
+        <rect x="6" y="2" width="4" height="2" fill="#4ade80" />
+        <rect x="4" y="4" width="8" height="3" fill="#22c55e" />
+        <rect x="3" y="7" width="10" height="3" fill="#16a34a" />
+        <rect x="7" y="10" width="2" height="4" fill="#78350f" />
       </svg>
     </div>
   );
@@ -47,21 +46,23 @@ function PixelTreeBadge() {
 function MiniVoxelStack() {
   return (
     <div className="flex items-center justify-center gap-2 mb-1.5" aria-hidden="true">
-      {/* Monochrome Voxel Block 1 */}
+      {/* Mini Grass Cube */}
       <svg width="24" height="24" viewBox="0 0 24 24" className="pixel-crisp">
-        <polygon points="12,3 21,8 12,13 3,8" fill="#52525b" />
-        <polygon points="3,8 12,13 12,21 3,16" fill="#27272a" />
-        <polygon points="21,8 12,13 12,21 21,16" fill="#18181b" />
+        <polygon points="12,3 21,8 12,13 3,8" fill="#a3e635" />
+        <polygon points="3,8 12,13 12,21 3,16" fill="#78350f" />
+        <polygon points="21,8 12,13 12,21 21,16" fill="#5c2d0c" />
+        <polygon points="3,8 12,13 12,15 3,10" fill="#65a30d" />
+        <polygon points="21,8 12,13 12,15 21,10" fill="#4d7c0f" />
       </svg>
       <span className="text-[10px] font-mono" style={{ color: "var(--mute)" }}>
         +
       </span>
-      {/* Monochrome Voxel Block 2 */}
+      {/* Mini Terminal/Stack Cube */}
       <svg width="22" height="22" viewBox="0 0 24 24" className="pixel-crisp">
-        <polygon points="12,4 20,8 12,12 4,8" fill="#71717a" />
+        <polygon points="12,4 20,8 12,12 4,8" fill="#52525b" />
         <polygon points="4,8 12,12 12,20 4,16" fill="#27272a" />
-        <polygon points="20,8 12,12 12,20 20,16" fill="#09090b" />
-        <rect x="7" y="12" width="3" height="2" fill="#e4e4e7" />
+        <polygon points="20,8 12,12 12,20 20,16" fill="#18181b" />
+        <rect x="7" y="12" width="3" height="2" fill="#4ade80" />
       </svg>
     </div>
   );
@@ -124,27 +125,26 @@ export default function ProjectTimelineCard({
           />
         </div>
 
-        {/* Gray Glassmorphism Card with Black Pixel Corner Brackets */}
+        {/* Gray Glassmorphism Card with Accent Pixel Corner Brackets */}
         <article className="glass-card relative flex-1 rounded-2xl p-4 sm:p-5 transition-colors mb-5">
-          {/* Black / Monochrome Pixel Corner Brackets */}
           <span
             className="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 rounded-tl-xs"
-            style={{ borderColor: "var(--ink)" }}
+            style={{ borderColor: "var(--accent)" }}
             aria-hidden="true"
           />
           <span
             className="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 rounded-tr-xs"
-            style={{ borderColor: "var(--ink)" }}
+            style={{ borderColor: "var(--accent)" }}
             aria-hidden="true"
           />
           <span
             className="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 rounded-bl-xs"
-            style={{ borderColor: "var(--ink)" }}
+            style={{ borderColor: "var(--accent)" }}
             aria-hidden="true"
           />
           <span
             className="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 rounded-br-xs"
-            style={{ borderColor: "var(--ink)" }}
+            style={{ borderColor: "var(--accent)" }}
             aria-hidden="true"
           />
 
@@ -163,10 +163,10 @@ export default function ProjectTimelineCard({
                     }}
                     aria-hidden="true"
                   >
-                    <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" className="pixel-crisp">
-                      <rect x="6" y="2" width="4" height="2" opacity="0.7" />
-                      <rect x="4" y="4" width="8" height="4" />
-                      <rect x="7" y="8" width="2" height="6" opacity="0.8" />
+                    <svg width="12" height="12" viewBox="0 0 16 16" className="pixel-crisp">
+                      <rect x="6" y="2" width="4" height="2" fill="#4ade80" />
+                      <rect x="4" y="4" width="8" height="4" fill="#22c55e" />
+                      <rect x="7" y="8" width="2" height="6" fill="#78350f" />
                     </svg>
                   </span>
                   <h2
@@ -216,7 +216,7 @@ export default function ProjectTimelineCard({
                     className="glass-card inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors"
                     style={{ color: "var(--ink)" }}
                   >
-                    <FileText className="w-3.5 h-3.5" />
+                    <FileText className="w-3.5 h-3.5" style={{ color: "var(--accent)" }} />
                     <span>More Info</span>
                   </button>
                 )}
@@ -228,11 +228,11 @@ export default function ProjectTimelineCard({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors"
                     style={{
                       background: "var(--accent-soft)",
-                      borderColor: "var(--ink)",
+                      borderColor: "var(--accent)",
                       color: "var(--ink)",
                     }}
                   >
-                    <Play className="w-3.5 h-3.5" />
+                    <Play className="w-3.5 h-3.5" style={{ color: "var(--accent)" }} />
                     <span>
                       Launch Video
                       {item.launchVideoDuration ? ` (${item.launchVideoDuration})` : ""}
