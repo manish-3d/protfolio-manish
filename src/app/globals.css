@@ -194,6 +194,62 @@ a:hover {
   animation: slideInExperience 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
+/* Rope-Pulling Character Strain Animations */
+@keyframes tugStrain {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  35% {
+    transform: rotate(-3.5deg) translateX(-3px);
+  }
+  55% {
+    transform: rotate(-2deg) translateX(-1px);
+  }
+  75% {
+    transform: rotate(-4deg) translateX(-4px);
+  }
+}
+
+@keyframes pullBubbleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes dustPuff {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateX(-3px);
+  }
+}
+
+.animate-tug-strain {
+  animation: tugStrain 1.6s ease-in-out infinite;
+}
+
+.animate-pull-bubble {
+  animation: pullBubbleBob 1.9s ease-in-out infinite;
+}
+
+.animate-dust-puff {
+  animation: dustPuff 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tug-strain,
+  .animate-pull-bubble,
+  .animate-dust-puff {
+    animation: none;
+  }
+}
+
 /* Top Minimal Navigation with Black Stepped Underline */
 .site-nav {
   justify-content: center;

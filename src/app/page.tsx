@@ -67,7 +67,7 @@ function PixelSpotBadge({
 
 export default function HomePage() {
   return (
-    <HorizontalShelf className="home-shelf">
+    <HorizontalShelf className="home-shelf" showPuller>
       {/* 1. Experience Spotlight */}
       <article className="spot spot-experience">
         <div className="spot-face">
