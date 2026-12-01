@@ -11,7 +11,7 @@ export default function HeroSummaryBlock({
 }) {
   return (
     <div className={compact ? "space-y-6" : "space-y-9"}>
-      <LiquidChromeStage />
+      <LiquidChromeStage compact={compact} />
 
       <div className="prose">
         <p>
