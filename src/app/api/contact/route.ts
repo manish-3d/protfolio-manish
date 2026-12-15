@@ -38,27 +38,27 @@ export async function POST(req: Request) {
       );
     }
 
-    let deliveredVia: "resend" | "webhook" | "logged" = "logged";
+    let deliveredVia: "resend" | "web3forms" | "webhook" | "logged" = "logged";
 
-    // Optional Resend integration if RESEND_API_KEY is configured in deployment env
+    const subject =
+      kind === "call"
+        ? `30-min Strategy Call Request from ${name}`
+        : `Portfolio Inquiry from ${name}`;
+
+    const textBody = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      slot ? `Requested Slot: ${slot}` : null,
+      `Type: ${kind}`,
+      "",
+      message || "Requested a 30-minute strategy call.",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    // 1. Resend integration (RESEND_API_KEY in Vercel/local env)
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
-      const subject =
-        kind === "call"
-          ? `30-min Strategy Call Request from ${name}`
-          : `Portfolio Inquiry from ${name}`;
-
-      const textBody = [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        slot ? `Requested Slot: ${slot}` : null,
-        `Type: ${kind}`,
-        "",
-        message || "Requested a 30-minute strategy call.",
-      ]
-        .filter(Boolean)
-        .join("\n");
-
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -77,7 +77,24 @@ export async function POST(req: Request) {
       if (resendRes.ok) {
         deliveredVia = "resend";
       }
+    } else if (process.env.WEB3FORMS_ACCESS_KEY) {
+      // 2. Web3Forms integration (WEB3FORMS_ACCESS_KEY in Vercel/local env)
+      const w3Res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: process.env.WEB3FORMS_ACCESS_KEY,
+          subject,
+          from_name: name,
+          email,
+          message: textBody,
+        }),
+      });
+      if (w3Res.ok) {
+        deliveredVia = "web3forms";
+      }
     } else if (process.env.CONTACT_WEBHOOK_URL) {
+      // 3. Optional Webhook fallback
       const hookRes = await fetch(process.env.CONTACT_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

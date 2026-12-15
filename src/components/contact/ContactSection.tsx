@@ -117,6 +117,46 @@ export default function ContactSection({ id }: { id?: string }) {
     }
   };
 
+  const sendViaFormSubmit = async (payload: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }): Promise<"sent" | "needs-activation" | "failed"> => {
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          _replyto: payload.email,
+          _subject: payload.subject,
+          message: payload.message,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        success?: boolean | string;
+        message?: string;
+      };
+      if (res.ok && (json.success === true || json.success === "true")) {
+        return "sent";
+      }
+      if (
+        typeof json.message === "string" &&
+        json.message.toLowerCase().includes("activat")
+      ) {
+        return "needs-activation";
+      }
+      return "failed";
+    } catch {
+      return "failed";
+    }
+  };
+
   const handleSubmitMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
@@ -140,22 +180,51 @@ export default function ContactSection({ id }: { id?: string }) {
           text: data.error || "Could not send message. Please try again.",
         });
       } else {
-        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const body = encodeURIComponent(
+        const subjectText = `Portfolio Inquiry from ${name}`;
+        const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+          subjectText
+        )}&body=${encodeURIComponent(
           `Hi Manish,\n\n${message}\n\nBest,\n${name} (${email})`
-        );
-        const mailtoHref = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-        setFeedback({
-          type: "ok",
-          text:
-            data.deliveredVia === "logged"
-              ? "Message saved! You can also send directly via your email app below for fastest reply."
-              : "Message sent! I'll get back to you within 24 hours.",
-          mailtoHref: data.deliveredVia === "logged" ? mailtoHref : undefined,
-        });
-        setName("");
-        setEmail("");
-        setMessage("");
+        )}`;
+
+        if (data.deliveredVia && data.deliveredVia !== "logged") {
+          setFeedback({
+            type: "ok",
+            text: `Message delivered to ${PROFILE.email}! I'll get back to you within 24 hours.`,
+          });
+          setName("");
+          setEmail("");
+          setMessage("");
+        } else {
+          const fsStatus = await sendViaFormSubmit({
+            name,
+            email,
+            subject: subjectText,
+            message,
+          });
+
+          if (fsStatus === "sent") {
+            setFeedback({
+              type: "ok",
+              text: `Message sent directly to ${PROFILE.email}! I'll get back to you within 24 hours.`,
+            });
+            setName("");
+            setEmail("");
+            setMessage("");
+          } else if (fsStatus === "needs-activation") {
+            setFeedback({
+              type: "ok",
+              text: `Form activation email sent to ${PROFILE.email}. Click Activate once in Gmail to receive all future messages directly!`,
+              mailtoHref,
+            });
+          } else {
+            setFeedback({
+              type: "ok",
+              text: "Could not reach mail relay — click below to send directly via your email app.",
+              mailtoHref,
+            });
+          }
+        }
       }
     } catch {
       setFeedback({
@@ -175,6 +244,10 @@ export default function ContactSection({ id }: { id?: string }) {
 
     try {
       const slotLabel = `${callDay} at ${callSlot}`;
+      const callMsg = `${
+        callTopic || "30-minute strategy session"
+      } — Preferred slot: ${slotLabel}`;
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -183,10 +256,22 @@ export default function ContactSection({ id }: { id?: string }) {
           name: callName,
           email: callEmail,
           slot: slotLabel,
-          message: callTopic || "30-minute strategy session",
+          message: callMsg,
         }),
       });
-      if (res.ok) {
+      const data = (await res.json()) as {
+        ok?: boolean;
+        deliveredVia?: string;
+      };
+      if (res.ok && data.ok) {
+        if (data.deliveredVia === "logged") {
+          await sendViaFormSubmit({
+            name: callName,
+            email: callEmail,
+            subject: `30-min Strategy Call Request (${slotLabel})`,
+            message: callMsg,
+          });
+        }
         setCallConfirmed(slotLabel);
       }
     } finally {
