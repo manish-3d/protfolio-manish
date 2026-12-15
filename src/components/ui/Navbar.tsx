@@ -24,6 +24,18 @@ const NAV_ITEMS = [
     path: "M0 4 h10 v-2 h10 v2 h10 v-2 h10 v2 h10 v-2 h10",
   },
   {
+    href: "/resume",
+    label: "Resume",
+    width: 54,
+    path: "M0 4 h9 v-2 h9 v2 h9 v-2 h9 v2 h9 v-2 h9",
+  },
+  {
+    href: "/contact",
+    label: "Contact",
+    width: 56,
+    path: "M0 4 h8 v-2 h10 v2 h10 v-2 h10 v2 h10 v-2 h8",
+  },
+  {
     href: "/lately",
     label: "Lately",
     italic: true,

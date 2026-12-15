@@ -530,6 +530,10 @@ html.dark .theme-icon-sun {
   width: 14.5rem;
 }
 
+.spot-resume {
+  width: 17.5rem;
+}
+
 .spot-title {
   color: var(--ink);
   font-family: var(--pixel);
@@ -679,9 +683,11 @@ html.dark .theme-icon-sun {
   }
 
   .site-nav {
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
     margin-bottom: 40px;
     padding-top: 28px;
+    padding-inline: var(--gutter);
   }
 
   .page > * + * {
@@ -711,6 +717,21 @@ html.dark .theme-icon-sun {
 
   .spot-school {
     width: min(14.5rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .spot-resume {
+    width: min(17.5rem, calc(100vw - 2 * var(--gutter)));
+  }
+}
+
+@media print {
+  .site-nav,
+  .site-foot {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
   }
 }
 

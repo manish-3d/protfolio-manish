@@ -62,9 +62,14 @@ export const PROFILE = {
   fullName: "Manish Kumar",
   githubUser: "manish-3d",
   college: "NIET",
+  collegeFull: "Noida Institute of Engineering and Technology, Greater Noida",
+  degree: "Bachelor of Technology in Computer Science and Engineering (IoT)",
+  cgpa: "8.0",
   location: "Greater Noida",
+  locationFull: "Greater Noida, Uttar Pradesh, India",
   graduationYear: "'28",
-  email: "manish@example.com",
+  phone: "+91-6206765058",
+  email: "manishkumar.intc@gmail.com",
   socials: {
     github: "https://github.com/manish-3d",
     x: "https://x.com/realDijkstra",
@@ -401,3 +406,71 @@ export const TOOLS_LIST = [
   { id: "docker", label: "Docker" },
   { id: "git", label: "Git" },
 ];
+
+export const RESUME_DATA = {
+  pdfUrl: "/resume/Manish_Kumar_Resume.pdf",
+  education: {
+    degree: "Bachelor of Technology in Computer Science and Engineering (IoT)",
+    institution: "Noida Institute of Engineering and Technology, Greater Noida",
+    period: "2024–28 (Expected)",
+    cgpa: "8.0",
+  },
+  projects: [
+    {
+      title: "Meow Bot – Autonomous AI Agent Workspace",
+      liveUrl: "https://meow-five-theta.vercel.app/",
+      bullets: [
+        "Built an autonomous AI workspace that lets users delegate coding, research, and daily online tasks to specialist AI agents with persistent memory and flexible BYOK support across 10 LLMs (Gemini, Claude, GPT-4o, DeepSeek).",
+        "Engineered a cloud browser and virtual desktop execution runtime using Browserbase, Playwright, and VM sandboxes, with automatic local failover and Human-in-the-Loop takeover to handle logins, CAPTCHAs, and 2FA securely.",
+        "Integrated Composio OAuth 2.0 tool calling with automated payload sanitization so agents safely read and act across Gmail, Slack, GitHub, Notion, and Calendar without exposing user credentials.",
+        "Architected 24/7 background task orchestration using Inngest event workers, Drizzle ORM, and Neon PostgreSQL, secured with NextAuth OAuth and JWT session middleware.",
+      ],
+    },
+    {
+      title: "LOCUS – AI Real Estate Marketplace & Investment Platform",
+      liveUrl: "https://locuss.vercel.app/",
+      bullets: [
+        "Built an AI-powered real estate platform that helps buyers discover, compare, and evaluate properties through a conversational and voice AI broker with persistent user memory and natural INR pricing support.",
+        "Engineered a 15-tool agentic AI workflow using Google Gemini and Vercel AI SDK for automated property search, ranking, side-by-side comparisons, viewing scheduling, and AI-guided property walkthroughs.",
+        "Designed a deterministic financial underwriting backend in Next.js, TypeScript, PostgreSQL, and Prisma computing fair-value estimates, rental yield, EMI cash flow, property scores, and 5-year Bear/Base/Bull return scenarios.",
+        "Implemented role-based access control (Better Auth) for buyers, sellers, brokers, and admins alongside real-time buyer–seller chat and notifications (Pusher) and cloud media storage.",
+      ],
+    },
+    {
+      title: "CohortX – Developer Collaboration & Live Streaming Platform",
+      liveUrl: "https://cohort-x-five.vercel.app/",
+      bullets: [
+        "Built a developer network and live collaboration platform where builders showcase projects, stream live coding sessions, bring audience speakers on stage, and message peers directly.",
+        "Designed a Node.js and Express REST/WebSocket backend powered by a 10-model PostgreSQL schema (Prisma) with composite-key constraints across projects, follower graphs, comments, and persistent chats, deployed on Render and Neon.",
+        "Engineered multi-viewer WebRTC live streaming with custom Socket.IO signaling, late-joiner connection handling, and a host-controlled live audio stage, secured with Passport.js (GitHub OAuth 2.0) and JWT authentication.",
+      ],
+    },
+  ],
+  skills: [
+    {
+      category: "Programming Languages",
+      items: "TypeScript, JavaScript, Python, Java, SQL",
+    },
+    {
+      category: "AI & Agent Systems",
+      items:
+        "Vercel AI SDK, Google Gemini API, Multi-Agent Tool Calling, Browserbase, Playwright, Composio, Inngest",
+    },
+    {
+      category: "Backend & APIs",
+      items:
+        "Node.js, Express.js, Next.js, REST APIs, Prisma, Drizzle ORM, NextAuth, Better Auth, Passport.js, JWT, OAuth 2.0",
+    },
+    {
+      category: "Databases & Real-Time",
+      items: "PostgreSQL, Neon, WebRTC, Socket.IO, Pusher",
+    },
+    {
+      category: "Frontend & Deployment",
+      items: "React, Tailwind CSS, Git, GitHub, Cloudinary, Vercel, Render, Linux",
+    },
+  ],
+  achievements: [
+    "Solved 400+ DSA problems across multiple coding platforms, strengthening algorithmic thinking and problem-solving skills.",
+  ],
+};
