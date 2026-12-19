@@ -1,30 +1,90 @@
 "use client";
 
 import React from "react";
-import { Download, ExternalLink, Mail, MapPin, Phone, Printer } from "lucide-react";
+import {
+  Download,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Phone,
+  Printer,
+  Trophy,
+  GraduationCap,
+} from "lucide-react";
 import { PROFILE, RESUME_DATA } from "@/data/portfolioData";
 
 export default function ResumeSection() {
   return (
-    <div className="w-full max-w-[46rem] mx-auto space-y-6">
-      {/* Header + Action Buttons */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="prose">
-          <p className="label m-0">Resume</p>
-          <p className="text-sm mt-1" style={{ color: "var(--text)" }}>
-            Education, AI &amp; full-stack engineering builds, technical skills,
-            and achievements.
-          </p>
+    <div className="w-full space-y-8 pb-8">
+      {/* Full-Width Editorial Header Band */}
+      <header
+        className="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b"
+        style={{ borderColor: "var(--rule)" }}
+      >
+        <div className="space-y-3 min-w-0">
+          <p className="label m-0">Resume · Curriculum Vitae</p>
+          <h1
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight m-0"
+            style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
+          >
+            {PROFILE.fullName.toUpperCase()}
+          </h1>
+          <div
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm"
+            style={{ color: "var(--mute)" }}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
+              {PROFILE.locationFull}
+            </span>
+            <a
+              href={`tel:${PROFILE.phone}`}
+              className="inline-flex items-center gap-1.5 no-underline hover:underline"
+              style={{ color: "var(--mute)", textDecoration: "none" }}
+            >
+              <Phone className="w-3.5 h-3.5 shrink-0" />
+              {PROFILE.phone}
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-1.5"
+              style={{ color: "var(--ink)" }}
+            >
+              <Mail className="w-3.5 h-3.5 shrink-0" />
+              {PROFILE.email}
+            </a>
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1"
+              style={{ color: "var(--ink)" }}
+            >
+              <span>LinkedIn</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1"
+              style={{ color: "var(--ink)" }}
+            >
+              <span>GitHub</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
+        {/* Action Controls */}
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0 print:hidden">
           <a
             href={RESUME_DATA.pdfUrl}
             download="Manish_Kumar_Resume.pdf"
-            className="glass-card inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium no-underline transition-colors hover:border-[var(--ink)]"
+            className="glass-card inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium no-underline transition-colors hover:border-[var(--ink)]"
             style={{ color: "var(--ink)", textDecoration: "none" }}
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-4 h-4" />
             <span>Download PDF</span>
           </a>
 
@@ -32,238 +92,216 @@ export default function ResumeSection() {
             href={RESUME_DATA.pdfUrl}
             target="_blank"
             rel="noreferrer"
-            className="glass-card inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium no-underline transition-colors hover:border-[var(--ink)]"
+            className="glass-card inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium no-underline transition-colors hover:border-[var(--ink)]"
             style={{ color: "var(--ink)", textDecoration: "none" }}
           >
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLink className="w-4 h-4" />
             <span>View PDF</span>
           </a>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="glass-card inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors hover:border-[var(--ink)]"
+            className="glass-card inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition-colors hover:border-[var(--ink)]"
             style={{ color: "var(--ink)" }}
           >
-            <Printer className="w-3.5 h-3.5" />
+            <Printer className="w-4 h-4" />
             <span>Print</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Monochrome Glassmorphism Interactive Resume Sheet */}
-      <article className="glass-card relative rounded-2xl p-6 sm:p-8 space-y-6">
-        {/* Corner Pixel Brackets */}
-        <span
-          className="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 rounded-tl-xs"
-          style={{ borderColor: "var(--ink)" }}
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute -top-px -right-px w-2.5 h-2.5 border-t-2 border-r-2 rounded-tr-xs"
-          style={{ borderColor: "var(--ink)" }}
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute -bottom-px -left-px w-2.5 h-2.5 border-b-2 border-l-2 rounded-bl-xs"
-          style={{ borderColor: "var(--ink)" }}
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 rounded-br-xs"
-          style={{ borderColor: "var(--ink)" }}
-          aria-hidden="true"
-        />
+      {/* Full-Screen Asymmetric Multi-Column Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,360px)_1fr] xl:grid-cols-[minmax(320px,390px)_1fr] gap-6 lg:gap-8 items-start">
+        {/* LEFT COLUMN: Education, Achievements & Skills */}
+        <aside className="space-y-5 lg:sticky lg:top-8">
+          {/* Education Block */}
+          <section className="glass-card relative rounded-2xl p-5 sm:p-6">
+            <span
+              className="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 rounded-tl-xs"
+              style={{ borderColor: "var(--ink)" }}
+              aria-hidden="true"
+            />
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h2
+                className="text-sm font-bold uppercase tracking-wider m-0 inline-flex items-center gap-2"
+                style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
+              >
+                <GraduationCap className="w-4 h-4" />
+                Education
+              </h2>
+              <span
+                className="px-2 py-0.5 rounded-md border text-[11px] font-mono font-semibold"
+                style={{
+                  borderColor: "var(--rule)",
+                  background: "var(--accent-soft)",
+                  color: "var(--ink)",
+                }}
+              >
+                CGPA : {RESUME_DATA.education.cgpa}
+              </span>
+            </div>
 
-        {/* Identity Header */}
-        <header
-          className="text-center pb-5 border-b"
-          style={{ borderColor: "var(--rule)" }}
-        >
-          <h1
-            className="text-2xl sm:text-3xl font-bold tracking-wide m-0"
-            style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
-          >
-            {PROFILE.fullName.toUpperCase()}
-          </h1>
-          <div
-            className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs"
-            style={{ color: "var(--mute)" }}
-          >
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="w-3 h-3" />
-              {PROFILE.locationFull}
-            </span>
-            <span>|</span>
-            <a
-              href={`tel:${PROFILE.phone}`}
-              className="inline-flex items-center gap-1 no-underline"
-              style={{ color: "var(--mute)", textDecoration: "none" }}
-            >
-              <Phone className="w-3 h-3" />
-              {PROFILE.phone}
-            </a>
-          </div>
-          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1"
-              style={{ color: "var(--ink)" }}
-            >
-              <Mail className="w-3 h-3" />
-              {PROFILE.email}
-            </a>
-            <span style={{ color: "var(--mute)" }}>|</span>
-            <a
-              href={PROFILE.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: "var(--ink)" }}
-            >
-              LinkedIn
-            </a>
-            <span style={{ color: "var(--mute)" }}>|</span>
-            <a
-              href={PROFILE.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: "var(--ink)" }}
-            >
-              GitHub
-            </a>
-          </div>
-        </header>
-
-        {/* Education */}
-        <section>
-          <h2
-            className="text-sm font-bold uppercase tracking-wider pb-1.5 mb-3 border-b"
-            style={{
-              color: "var(--ink)",
-              borderColor: "var(--rule)",
-              fontFamily: "var(--pixel)",
-            }}
-          >
-            Education
-          </h2>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p
-              className="text-sm font-semibold m-0"
+              className="text-sm font-semibold m-0 leading-snug"
               style={{ color: "var(--ink)" }}
             >
               {RESUME_DATA.education.degree}
             </p>
-            <span
-              className="text-xs font-mono font-semibold"
-              style={{ color: "var(--ink)" }}
+            <p
+              className="text-xs m-0 mt-1.5 leading-relaxed"
+              style={{ color: "var(--text)" }}
             >
-              {RESUME_DATA.education.period}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-            <p className="text-xs m-0" style={{ color: "var(--mute)" }}>
               {RESUME_DATA.education.institution}
             </p>
+            <p
+              className="text-xs font-mono m-0 mt-2.5"
+              style={{ color: "var(--mute)" }}
+            >
+              {RESUME_DATA.education.period}
+            </p>
+          </section>
+
+          {/* Achievements Block */}
+          <section className="glass-card relative rounded-2xl p-5 sm:p-6">
+            <h2
+              className="text-sm font-bold uppercase tracking-wider m-0 mb-3 inline-flex items-center gap-2"
+              style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
+            >
+              <Trophy className="w-4 h-4" />
+              Achievements
+            </h2>
+            <ul className="points m-0">
+              {RESUME_DATA.achievements.map((item, idx) => (
+                <li key={idx} className="text-[13.5px] leading-relaxed">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Technical Skills Block */}
+          <section className="glass-card relative rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2
+              className="text-sm font-bold uppercase tracking-wider m-0"
+              style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
+            >
+              Technical Skills
+            </h2>
+
+            <div className="space-y-4">
+              {RESUME_DATA.skills.map((skill) => (
+                <div key={skill.category}>
+                  <h3
+                    className="text-xs font-mono uppercase tracking-wide m-0 mb-2"
+                    style={{ color: "var(--mute)" }}
+                  >
+                    {skill.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {skill.items.split(",").map((raw) => {
+                      const label = raw.trim();
+                      return (
+                        <span
+                          key={label}
+                          className="px-2.5 py-1 rounded-md border text-xs leading-none"
+                          style={{
+                            borderColor: "var(--rule)",
+                            background: "var(--card-solid)",
+                            color: "var(--ink)",
+                          }}
+                        >
+                          {label}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </aside>
+
+        {/* RIGHT COLUMN: Full-Width Featured Projects */}
+        <section className="space-y-5 min-w-0">
+          <div className="flex items-center justify-between gap-3">
+            <h2
+              className="text-sm font-bold uppercase tracking-wider m-0"
+              style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
+            >
+              Projects
+            </h2>
             <span
               className="text-xs font-mono"
               style={{ color: "var(--mute)" }}
             >
-              CGPA : {RESUME_DATA.education.cgpa}
+              {RESUME_DATA.projects.length} Shipped Builds
             </span>
           </div>
-        </section>
-
-        {/* Projects */}
-        <section>
-          <h2
-            className="text-sm font-bold uppercase tracking-wider pb-1.5 mb-3 border-b"
-            style={{
-              color: "var(--ink)",
-              borderColor: "var(--rule)",
-              fontFamily: "var(--pixel)",
-            }}
-          >
-            Projects
-          </h2>
 
           <div className="space-y-5">
-            {RESUME_DATA.projects.map((proj) => (
-              <div key={proj.title}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3
-                    className="text-sm font-semibold m-0"
-                    style={{ color: "var(--ink)" }}
-                  >
-                    {proj.title}
-                  </h3>
+            {RESUME_DATA.projects.map((proj, index) => (
+              <article
+                key={proj.title}
+                className="glass-card relative rounded-2xl p-6 sm:p-7 transition-colors hover:border-[var(--ink)]"
+              >
+                {/* Pixel Corner Brackets */}
+                <span
+                  className="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 rounded-tl-xs"
+                  style={{ borderColor: "var(--ink)" }}
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 rounded-br-xs"
+                  style={{ borderColor: "var(--ink)" }}
+                  aria-hidden="true"
+                />
+
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style={{ borderColor: "var(--rule)" }}>
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span
+                      className="text-xs font-mono shrink-0"
+                      style={{ color: "var(--mute)" }}
+                    >
+                      0{index + 1}
+                    </span>
+                    <h3
+                      className="text-base sm:text-lg font-bold m-0 leading-snug"
+                      style={{ color: "var(--ink)", fontFamily: "var(--pixel)" }}
+                    >
+                      {proj.title}
+                    </h3>
+                  </div>
+
                   <a
                     href={proj.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs shrink-0"
-                    style={{ color: "var(--ink)" }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium no-underline shrink-0 transition-colors hover:border-[var(--ink)]"
+                    style={{
+                      borderColor: "var(--rule)",
+                      background: "var(--accent-soft)",
+                      color: "var(--ink)",
+                      textDecoration: "none",
+                    }}
                   >
                     <span>Live</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
-                <ul className="points mt-2">
+
+                <ul className="points mt-4">
                   {proj.bullets.map((bullet, i) => (
-                    <li key={i} className="text-[13.5px] leading-snug">
+                    <li key={i} className="text-[14px] leading-relaxed">
                       {bullet}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
         </section>
-
-        {/* Skills */}
-        <section>
-          <h2
-            className="text-sm font-bold uppercase tracking-wider pb-1.5 mb-3 border-b"
-            style={{
-              color: "var(--ink)",
-              borderColor: "var(--rule)",
-              fontFamily: "var(--pixel)",
-            }}
-          >
-            Skills
-          </h2>
-          <ul className="points">
-            {RESUME_DATA.skills.map((skill) => (
-              <li key={skill.category} className="text-[13.5px] leading-snug">
-                <span className="font-semibold" style={{ color: "var(--ink)" }}>
-                  {skill.category}:
-                </span>{" "}
-                {skill.items}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Achievements */}
-        <section>
-          <h2
-            className="text-sm font-bold uppercase tracking-wider pb-1.5 mb-3 border-b"
-            style={{
-              color: "var(--ink)",
-              borderColor: "var(--rule)",
-              fontFamily: "var(--pixel)",
-            }}
-          >
-            Achievements
-          </h2>
-          <ul className="points">
-            {RESUME_DATA.achievements.map((item, idx) => (
-              <li key={idx} className="text-[13.5px] leading-snug">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </article>
+      </div>
     </div>
   );
 }

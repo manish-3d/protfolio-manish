@@ -12,6 +12,11 @@ export default function PortfolioShell({
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isExperience = pathname.startsWith("/experience");
+  const isResume = pathname.startsWith("/resume");
+
+  if (isResume) {
+    return <main className="page-full">{children}</main>;
+  }
 
   if (isExperience) {
     return (
